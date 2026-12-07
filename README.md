@@ -29,3 +29,18 @@ events = segment_video_events("sample.mp4", reduction_method="umap")
 for event in events:
     print(event["event"], event["first_frame"], event["last_frame"])
 ```
+
+### Keyframe selection
+
+```python
+from relevant_frames import get_keyframes
+
+keyframes_by_event = get_keyframes(
+    "sample.mp4",
+    "a person riding a bicycle",
+    keyframe_budget=10,
+    debug=True,  # prints counts and saves selected frames to debug_keyframes/
+)
+for event_id, frames in keyframes_by_event.items():
+    print(event_id, [f["frame_index"] for f in frames])
+```

@@ -18,3 +18,5 @@ htmlcov/
 .venv/
 venv/
 env/
+
+src/relevant_frames/__pycache__/__init__.cpython-313.pyc
